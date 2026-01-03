@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        .error-field {
+            border: 1px solid #ff0000;
+        }
+        .error-field::placeholder {
+            color: #ff0000;
+        }
+        .errorlist {
+            color: #ff0000;
+            list-style: none;
+            padding: 0;
+        }
+        .form-control {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h1>Login</h1>
+    
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+        
+        <label for="id_username">Username:</label>
+        <input type="text" 
+               name="username" 
+               id="id_username" 
+               class="form-control {% if form.username.errors %}error-field{% endif %}"
+               placeholder="{% if form.username.errors %}Invalid username{% else %}Enter username{% endif %}" 
+               required>
+        
+        <label for="id_password">Password:</label>
+        <input type="password" 
+               name="password" 
+               id="id_password" 
+               class="form-control {% if form.password.errors %}error-field{% endif %}"
+               placeholder="{% if form.password.errors %}Invalid password{% else %}Enter password{% endif %}" 
+               required>
+        
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    
+    <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+</body>
+</html>
